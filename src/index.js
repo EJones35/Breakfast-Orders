@@ -6,7 +6,7 @@ export default {
 		const url = new URL(request.url);
 		if (url.pathname == "/orders") {
 			message = "Welcome to the orders page!"
-		} else if (url.pathname == "/menu") {
+		} else if (url.pathname == "/menu" && request.method == "GET") {
 			const menu = await env.DB.prepare(`SELECT
     menu_items.id,
     menu_items.name,
@@ -28,6 +28,17 @@ GROUP BY menu_items.id;`).all();
 				return newItem
 			});
 			return Response.json(menuItems);
+		} else if (url.pathname == "/menu" && request.method == "POST") {
+			const data = await request.json();
+			const name = data.name;
+			const description = data.description;
+
+			const result = await env.DB.prepare("INSERT INTO menu_items (name, description) VALUES (?, ?)").bind(name, description).run();
+
+			return Response.json({
+			    success: true,
+			    message: "Menu item added"
+			});
 		} else if (url.pathname === "/health") {
 			try {
 				await env.DB.prepare("SELECT 1").first();
