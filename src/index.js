@@ -8,10 +8,7 @@ export default {
 			message = "Welcome to the orders page!"
 		} else if (url.pathname == "/menu") {
 			const menu = await env.DB.prepare("SELECT * FROM menu_items").all();
-			return Response.json({
-	          menu: menu.results
-	        });
-			
+			return Response.json(menu.results);
 		} else if (url.pathname === "/health") {
 			try {
 				await env.DB.prepare("SELECT 1").first();
