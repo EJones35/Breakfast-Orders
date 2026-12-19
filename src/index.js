@@ -1,7 +1,7 @@
 export default {
 	async fetch(request) {
-		const status
-		const message
+		const status = null
+		const message = null
 		
 		const url = new URL(request.url);
 		if (url.pathname == "/orders") {
