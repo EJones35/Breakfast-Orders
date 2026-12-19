@@ -1,16 +1,38 @@
 export default {
-  async fetch(request) {
-    const url = new URL(request.url);
-    return new Response(
-      JSON.stringify({
-        status: "online",
-        message: `Breakfast Orders API is running. | URL: ${url} | Pathname: ${url.pathname} | Domain: ${url.hostname} | Query params: ${url.searchParams}`
-      }),
-      {
-        headers: {
-          "Content-Type": "application/json"
-        }
-      }
-    );
-  }
+	async fetch(request) {
+		const status
+		const message
+		
+		const url = new URL(request.url);
+		if (url.pathname == "/orders") {
+			const message = "Welcome to the orders page!"
+		} else if (url.pathname == "/menu") {
+			const message = "Welcome to the menu page!"
+		} else if (url.pathname === "/health") {
+			try {
+				await env.DB.prepare("SELECT 1").first();
+				
+				status = "online",
+				message = "connected"
+			} catch (error) {
+				status = "error",
+				message = "disconnected",
+			}
+		} else {
+			message = "Invalid page!"
+		}
+	
+		
+		return new Response(
+			JSON.stringify({
+				status: status,
+				message: message
+			}),
+			{
+				headers: {
+					"Content-Type": "application/json"
+				}
+			}
+		);
+	}
 };
