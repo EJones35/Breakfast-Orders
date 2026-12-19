@@ -2,14 +2,16 @@ export default {
 	async fetch(request, env) {
 		let status = null
 		let message = null
-		let menu = [];
 		
 		const url = new URL(request.url);
 		if (url.pathname == "/orders") {
 			message = "Welcome to the orders page!"
 		} else if (url.pathname == "/menu") {
-			menu = await env.DB.prepare("SELECT * FROM menu_items").all();
-			message = "Welcome to the menu page!"
+			const menu = await env.DB.prepare("SELECT * FROM menu_items").all();
+			return Response.json({
+	          menu: menu.results
+	        });
+			
 		} else if (url.pathname === "/health") {
 			try {
 				await env.DB.prepare("SELECT 1").first();
@@ -29,7 +31,6 @@ export default {
 			JSON.stringify({
 				status: status,
 				message: message,
-				menu: menu.results
 			}),
 			{
 				headers: {
