@@ -55,3 +55,4 @@ if (url.pathname === "/records" && request.method === "GET") {
 return Response.json(
 { error: "Endpoint not found" },
 { status: 404 }
+)
