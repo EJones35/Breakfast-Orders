@@ -7,7 +7,7 @@ export default {
 		if (url.pathname == "/orders") {
 			message = "Welcome to the orders page!"
 		} else if (url.pathname == "/menu") {
-			const menu = await env.DB.prepare("SELECT * FROM menu_items").all();
+			const menu = await env.DB.prepare("SELECT menu_items.id, menu_items.name, json_group_array(tags.name) FILTER (WHERE tags.id IS NOT NULL) AS tags FROM menu_items LEFT JOIN item_tags ON menu_items.id = item_tags.item_id LEFT JOIN tags ON item_tags.tag_id = tags.id   GROUP BY menu_items.id;").all();
 			return Response.json(menu.results);
 		} else if (url.pathname === "/health") {
 			try {
