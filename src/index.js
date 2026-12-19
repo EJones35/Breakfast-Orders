@@ -14,7 +14,7 @@ export default {
 				    tags: JSON.parse(item.tags)
 				};
 				return newItem
-			}
+			});
 			return Response.json(menuItems);
 		} else if (url.pathname === "/health") {
 			try {
