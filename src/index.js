@@ -6,7 +6,7 @@ const url = new URL(request.url);
 if (url.pathname === "/records" && request.method === "GET") {
   try {
     const { results } = await env.DB
-    .prepare("SELECT * FROM records ORDER BY created_at DESC")
+    .prepare("SELECT * FROM order")
     .all();
     
     return Response.json(results);
