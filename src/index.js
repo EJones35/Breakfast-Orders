@@ -4,7 +4,7 @@ export default {
       JSON.stringify({
         status: "online",
         message: `Breakfast Orders API is running.
-          URL: ${request.url}`
+          URL: ${url.pathname}`
       }),
       {
         headers: {
