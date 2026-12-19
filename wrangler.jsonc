@@ -1,22 +1,12 @@
 {
-	"name": "breakfast-orders",
-	"main": "src/index.js",
-	"compatibility_date": "2026-12-18",
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "breakfast-orders",
-			"database_id": "29146c9b-8c22-42fa-aeb2-fb414d87fcd9"
-		}
-	],
-	"observability": {
-		"logs": {
-			"enabled": true,
-			"invocation_logs": true
-		}
-	},
-	"assets": {
-		"directory": "./public",
-		"binding": "ASSETS"
-	},
+  "name": "breakfast-orders",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "breakfast-orders",
+      "database_id": "2c82dbaf-0fb2-45a1-9146-de054b2dfa88"
+    }
+  ]
 }
