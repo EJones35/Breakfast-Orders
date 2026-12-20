@@ -9,7 +9,11 @@ fetch("/menu")
 			const itemDiv = document.createElement("div");
 
 			itemDiv.innerHTML += `<h3 class="itemName">${item.name}</h3>`;
-			itemDiv.innerHTML += `<p class="itemDescription">${item.description}</p>`;
+			if (item.description.length == 0) {
+				itemDiv.innerHTML += `<p class="itemDescription">No description found.</p>`;
+			} else {
+				itemDiv.innerHTML += `<p class="itemDescription">${item.description}</p>`;
+			}
 
 			let tags = "";
 			
