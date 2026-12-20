@@ -114,7 +114,15 @@ export default {
 			    }
 			);
 		} else if (url.pathname == "/logout" && request.method == "POST") {
-			return Response.json({ success: true });
+			const cookie = "signIn=; Max-Age=0; Path=/";
+			return Response.json(
+			    { success: true },
+			    {
+			        headers: {
+			            "Set-Cookie": cookie
+			        }
+			    }
+			);
 		} else if (url.pathname == "/orders") {
 			message = "Welcome to the orders page!"
 		} else if (url.pathname == "/menu" && request.method == "GET") {
