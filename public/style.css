@@ -13,11 +13,12 @@ html {
 	border-radius: 9999px;
 	padding: 5px;
 	background-color: var(--grey);
+	color: black;
 	display: inline-block;
 }
 
 .tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 20px;
+	gap: 10px;
 }
