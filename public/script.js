@@ -21,7 +21,7 @@ fetch("/menu")
 				item.tags.forEach(tag => {
 					tags += `<span class="pill">${tag}</span>`;
 				});
-				itemDiv.innerHTML += `<p class="itemTags">${tags}</p>`;
+				itemDiv.innerHTML += `<p class="tags">${tags}</p>`;
 			}
 
 			let customisations = "";
