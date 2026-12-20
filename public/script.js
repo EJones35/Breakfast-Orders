@@ -33,9 +33,9 @@ fetch("/menu")
 			if (item.customisations.length > 0) {
 				item.customisations.forEach(customisation => {
 					if (customisations.length == 0) {
-						customisations += `${customisation}`;
+						customisations += `${customisation.name}`;
 					} else {
-						customisations += `, ${customisation}`;
+						customisations += `, ${customisation.name}`;
 					}
 				});
 				itemDiv.innerHTML += `<p class="itemCustomisations">Customisations: ${customisations}</p>`;
