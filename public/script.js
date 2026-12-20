@@ -15,7 +15,11 @@ fetch("/menu")
 			
 			if (item.tags.length > 0) {
 				item.tags.forEach(tag => {
-					tags += ` | ${tag}`;
+					if (tags.length == 0) {
+						tags += `${tag}`;
+					} else {
+						tags += `, ${tag}`;
+					}
 				});
 				itemDiv.innerHTML += `<p class="itemTags">Tags: ${tags}</p>`;
 			}
@@ -24,7 +28,11 @@ fetch("/menu")
 
 			if (item.customisations.length > 0) {
 				item.customisations.forEach(customisation => {
-					customisations += ` | ${customisation.name}`;
+					if (customisations.length == 0) {
+						customisations += `${customisation}`;
+					} else {
+						customisations += `, ${customisation}`;
+					}
 				});
 				itemDiv.innerHTML += `<p class="itemCustomisations">Customisations: ${customisations}</p>`;
 			}
