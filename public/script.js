@@ -7,6 +7,7 @@ fetch("/menu")
 		data.forEach(item => {
 
 			const itemDiv = document.createElement("div");
+			itemDiv.classList.add("itemDiv");
 
 			itemDiv.innerHTML += `<h3 class="itemName">${item.name}</h3>`;
 			if (item.description.length == 0) {
