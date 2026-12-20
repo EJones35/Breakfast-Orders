@@ -4,5 +4,5 @@ fetch("/menu")
 			console.log(data)
 		})
 	.catch(error => {
-			console.log(Error: ${error})
+			console.log(`Error: ${error}`)
 	});
