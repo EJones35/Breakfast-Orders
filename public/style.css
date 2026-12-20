@@ -9,6 +9,12 @@ html {
   background-color: var(--background);
 }
 
+#menu {
+	display: flex;
+	justify-content: space-between;
+    gap: 8px;
+}
+
 .pill {
 	border-radius: 9999px;
 	padding: 5px;
