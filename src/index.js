@@ -22,6 +22,7 @@ LEFT JOIN tags ON item_tags.tag_id = tags.id
 GROUP BY menu_items.id;`).all();
 			const customisations = await env.DB.prepare(`SELECT
 menu_items.id AS menu_item_id,
+customisation_groups.id,
 customisation_groups.name,
 customisation_groups.selection_type, json_group_array(customisation_options.name) AS options
 FROM customisation_groups
