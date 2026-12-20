@@ -1,3 +1,55 @@
+async function getSession(request, env) {
+	try {
+		const cookieHeader = request.headers.get("Cookie")
+		if (cookieHeader === null) {
+			return null;
+		}
+		const sessionCookie = cookieHeader.split(";").find(cookie => cookie.trim().startsWith("signIn="))
+		if (sessionCookie === undefined) {
+			return null;
+		}
+		
+		const cookieValue = sessionCookie.split("=")[1]
+		const payload = cookieValue.split(".")[0];
+		const signatureBase64 = cookieValue.split(".")[1];
+	
+		const signature = signatureBase64.replace(/\-/g, "+").replace(/_/g, "/");
+	
+		const paddedSignature = signature.padEnd(
+		    Math.ceil(signature.length / 4) * 4,
+		    "="
+		);
+	
+		const signatureBytes = new Uint8Array(
+		    [...atob(paddedSignature)].map(char => char.charCodeAt(0))
+		);
+	
+		const key = await crypto.subtle.importKey(
+		    "raw",
+		    new TextEncoder().encode(env.SESSION_SECRET),
+		    { name: "HMAC", hash: "SHA-256" },
+		    false,
+		    ["verify"]
+		);
+	
+		const isValid = await crypto.subtle.verify("HMAC", key, signatureBytes, new TextEncoder().encode(payload))
+	
+		if (!isValid) {
+		    return null;
+		}
+	
+		const session = JSON.parse(atob(payload));
+	
+		if (!(session.role == "admin" || session.role == "user")) {
+			return null;
+		}
+		return session;
+	} catch(error) {
+		console.log(`An error occured: ${error}`);
+		return null;
+	}
+}
+
 export default {
 	async fetch(request, env) {
 		let status = null
@@ -106,6 +158,13 @@ GROUP BY menu_items.id, customisation_groups.id`).all();
 			});
 			return Response.json(menuItems);
 		} else if (url.pathname == "/menu" && request.method == "POST") {
+			const session = await getSession(request, env);
+			if (session === null || session.role !== "admin") {
+				return Response.json(
+				    { error: "Forbidden" },
+				    { status: 403 }
+				);
+			}
 			const data = await request.json();
 			const name = data.name;
 			const description = data.description;
