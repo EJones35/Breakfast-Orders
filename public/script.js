@@ -46,15 +46,12 @@ fetch("/menu")
 		console.log(`An error (${error}) occured.`);
 	});
 
-fetch("/login")
-	.then(response => {
-		return response.json();
+fetch("/login", {
+	method: "POST",
+    headers: {
+		"Content-Type": "application/json"
+	},
+	body: JSON.stringify({
+		password: password
 	})
-	.then(data => {
-		console.log(data);
-		});
-	})
-	.catch(error => {
-		console.log(`An error (${error}) occured.`);
-	});
-
+})
