@@ -71,3 +71,10 @@ document.getElementById("confirmSignIn").addEventListener("click", () => {
 		}
 	});
 });
+
+async function initialise() {
+	const session = await getSession(request, env);
+	console.log(session)
+}
+
+initialise()
