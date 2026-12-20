@@ -12,6 +12,7 @@
   <body>
     <h1>Breakfast Orders</h1>
     <p>Orders made simple</p>
+	<button onclick="document.getElementById('signInDialog').showModal();">Sign In</button>
 
 	<main id="menu"></main>
 
@@ -23,7 +24,7 @@
 			
 			<div id="signInButtonBox">
 				<button id="cancelSignIn">Cancel</button>
-			    <button id="confirmSignIn">Delete</button>
+			    <button id="confirmSignIn" onclick="window.location.href='/login'>Delete</button>
 			</div>
 		</dialog>
   </body>
