@@ -19,13 +19,9 @@ fetch("/menu")
 			
 			if (item.tags.length > 0) {
 				item.tags.forEach(tag => {
-					if (tags.length == 0) {
-						tags += `${tag}`;
-					} else {
-						tags += `, ${tag}`;
-					}
+					tags += `<span class="pill">${tag}</span>`;
 				});
-				itemDiv.innerHTML += `<p class="itemTags">Tags: ${tags}</p>`;
+				itemDiv.innerHTML += `<p class="itemTags">${tags}</p>`;
 			}
 
 			let customisations = "";
