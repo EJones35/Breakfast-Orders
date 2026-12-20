@@ -50,6 +50,11 @@ async function getSession(request, env) {
 	}
 }
 
+function getSignedInInfo() {
+    return fetch("/session")
+        .then(response => response.json());
+}
+
 export default {
 	async fetch(request, env) {
 		let status = null
