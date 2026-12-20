@@ -113,9 +113,9 @@ export default {
 			        }
 			    }
 			);
-		}
-		
-		if (url.pathname == "/orders") {
+		} else if (url.pathname == "/logout" && request.method == "POST") {
+			return Response.json({ success: true });
+		} else if (url.pathname == "/orders") {
 			message = "Welcome to the orders page!"
 		} else if (url.pathname == "/menu" && request.method == "GET") {
 			const menu = await env.DB.prepare(`SELECT
