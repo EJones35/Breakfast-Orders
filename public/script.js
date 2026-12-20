@@ -43,5 +43,18 @@ fetch("/menu")
 		});
 	})
 	.catch(error => {
-		console.log("An error occured.")
+		console.log(`An error (${error}) occured.`);
 	});
+
+fetch("/login")
+	.then(response => {
+		return response.json();
+	})
+	.then(data => {
+		console.log(data);
+		});
+	})
+	.catch(error => {
+		console.log(`An error (${error}) occured.`);
+	});
+
