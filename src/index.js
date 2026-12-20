@@ -20,12 +20,27 @@ FROM menu_items
 LEFT JOIN item_tags ON menu_items.id = item_tags.item_id
 LEFT JOIN tags ON item_tags.tag_id = tags.id
 GROUP BY menu_items.id;`).all();
-			const customisations = await env.DB.prepare(`SELECT     customisation_groups.id,     customisation_groups.name,     customisation_groups.selection_type, json_group_array(customisation_options.name) AS options FROM customisation_groups JOIN item_customisations ON customisation_groups.id = item_customisations.group_id JOIN menu_items ON item_customisations.item_id = menu_items.id JOIN customisation_options ON customisation_groups.id=customisation_options.group_id GROUP BY customisation_groups.id`).all();
-			console.log(customisations.results);
 			const menuItems = menu.results.map(item => {
 				const newItem = {
 			    	...item,
-				    tags: JSON.parse(item.tags)
+				    tags: JSON.parse(item.tags),
+                    customisations: menuCustomisations.filter(customisation => customisation.menu_item_id === item.id)
+				};
+				return newItem
+			});
+			const customisations = await env.DB.prepare(`SELECT
+customisation_groups.id,
+customisation_groups.name,
+customisation_groups.selection_type, json_group_array(customisation_options.name) AS options
+FROM customisation_groups
+JOIN item_customisations ON customisation_groups.id = item_customisations.group_id
+JOIN menu_items ON item_customisations.item_id = menu_items.id
+JOIN customisation_options ON customisation_groups.id=customisation_options.group_id
+GROUP BY customisation_groups.id`).all();
+			const menuCustomisations = customisations.results.map(item => {
+				const newItem = {
+			    	...item,
+				    options: JSON.parse(item.options)
 				};
 				return newItem
 			});
