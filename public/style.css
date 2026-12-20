@@ -1,9 +1,17 @@
 :root {
   --background: blue;
   --text: white;
+  --grey: #808080;
 }
 
 html {
   color: var(--text);
   background-color: var(--background);
+}
+
+.pill {
+	border-radius: 9999px;
+	padding: 5px;
+	background-color: var(--grey);
+	display: inline-block;
 }
