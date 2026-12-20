@@ -96,7 +96,8 @@ async function initialise() {
 	const role = signedInInfo.role;
 
 	if (signedIn) {
-		document.getElementById("signInDiv").innerHTML = `<button onclick="signOut();">Sign Out</button>`;
+		document.getElementById("signInDiv").innerHTML = `<button onclick="signOut();">Sign Out</button>
+		<p>Signed in as ${role}.</p>`;
 	} else {
 		document.getElementById("signInDiv").innerHTML = `<button onclick="document.getElementById('signInDialog').showModal();">Sign In</button>`;
 	}
