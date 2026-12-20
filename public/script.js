@@ -55,3 +55,11 @@ fetch("/login", {
 		password: password
 	})
 })
+
+document.getElementById("cancelSignIn").addEventListener("click", () => {
+    document.getElementById("signInDialog").close();
+});
+
+document.getElementById("confirmSignIn").addEventListener("click", () => {
+    document.getElementById("signInDialog").close();
+});
