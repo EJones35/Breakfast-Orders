@@ -4,6 +4,65 @@ export default {
 		let message = null
 		
 		const url = new URL(request.url);
+		if (url.pathname == "/login" && request.method == "POST") {
+			const data = await request.json();
+
+			const password = data.password;
+
+			let role = null;
+
+			if (password === env.ADMIN_PASSWORD) {
+			    role = "admin";
+			} else if (password === env.USER_PASSWORD) {
+			    role = "user";
+			} else {
+				return Response.json(
+				    { error: "Invalid password" },
+				    { status: 401 }
+				);
+			}
+			
+			const token = crypto.randomUUID();
+
+			const session = {
+			    role: role,
+			    token: token
+			};
+			const payload = btoa(JSON.stringify(session));
+
+			const key = await crypto.subtle.importKey(
+			    "raw",
+			    new TextEncoder().encode(env.SESSION_SECRET),
+			    { name: "HMAC", hash: "SHA-256" },
+			    false,
+			    ["sign"]
+			);
+
+			const signature = await crypto.subtle.sign(
+			    "HMAC",
+			    key,
+			    new TextEncoder().encode(payload)
+			);
+
+			const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signature)))
+			    .replace(/\+/g, "-")
+			    .replace(/\//g, "_")
+			    .replace(/=+$/g, "");
+
+			const cookieValue = payload + "." + signatureBase64;
+
+			const cookie = `signIn=${cookieValue}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=315360000`;
+
+			return Response.json(
+			    { success: true },
+			    {
+			        headers: {
+			            "Set-Cookie": cookie
+			        }
+			    }
+			);
+		}
+		
 		if (url.pathname == "/orders") {
 			message = "Welcome to the orders page!"
 		} else if (url.pathname == "/menu" && request.method == "GET") {
