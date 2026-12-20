@@ -193,6 +193,18 @@ GROUP BY menu_items.id, customisation_groups.id`).all();
 				status = "error"
 				message = "disconnected"
 			}
+		} else if (url.pathname === "/session") {
+			const session = await getSession(request, env);
+			let role = null
+			if (session) {
+				role = session.role
+			}
+			return new Response(
+			JSON.stringify({
+				signedIn: session !== null,
+				role: role,
+			}),
+		);
 		} else {
 			message = "Invalid page!"
 		}
