@@ -24,5 +24,9 @@ html {
 }
 
 .itemDiv {
-	border-style: solid 5px black;
+    border: 5px solid black;
+	width: 350px;
+    max-width: calc(100% - 32px);
+    min-height: 150px;
+    border-radius: 10px;
 }
