@@ -9,7 +9,7 @@ async function getSession(request, env) {
 			return null;
 		}
 		
-		const cookieValue = sessionCookie.split("=")[1]
+		const cookieValue = sessionCookie.trim().slice("signIn=".length);
 		const payload = cookieValue.split(".")[0];
 		const signatureBase64 = cookieValue.split(".")[1];
 	
