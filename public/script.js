@@ -66,6 +66,7 @@ document.getElementById("confirmSignIn").addEventListener("click", () => {
 	.then(data => {
 		if (data.success) {
 			document.getElementById("signInDialog").close();
+			initialise();
 		} else {
 			document.getElementById("signInError").textContent = "Wrong password.";
 		}
