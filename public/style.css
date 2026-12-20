@@ -1,7 +1,9 @@
 :root {
   --background: blue;
+  --text: white;
 }
 
 html {
+  color: var(--text);
   background-color: var(--background);
 }
