@@ -72,9 +72,29 @@ document.getElementById("confirmSignIn").addEventListener("click", () => {
 	});
 });
 
+function signOut() {
+    fetch("/logout", {
+        method: "POST"
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+			initialise();
+           return "Signed out"
+        }
+    });
+}
+
 async function initialise() {
-	const session = await getSession(request, env);
-	console.log(session)
+	const signedInInfo = await getSignedInInfo();
+    const signedIn = signedInInfo.signedIn;
+	const role = signedInInfo.role;
+
+	if (signedIn) {
+		document.getElementById("signInDiv").innerHTML = `<button onclick="signOut();">Sign Out</button>`;
+	} else {
+		document.getElementById("signInDiv").innerHTML = `<button onclick="document.getElementById('signInDialog').showModal();">Sign In</button>`;
+	}
 }
 
 initialise()
