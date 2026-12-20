@@ -12,11 +12,13 @@ fetch("/menu")
 			itemDiv.innerHTML += `<p class="itemDescription">${item.description}</p>`;
 
 			let tags = "";
-
-			item.tags.forEach(tag => {
-				tags += ` | ${tag}`;
-			});
-			itemDiv.innerHTML += `Tags: ${tags}`;
+			
+			if (item.tags.length > 0) {
+				item.tags.forEach(tag => {
+					tags += ` | ${tag}`;
+				});
+				itemDiv.innerHTML += `<p class="itemTags">Tags: ${tags}</p>`;
+			}
 
 			let customisations = "";
 
@@ -24,7 +26,7 @@ fetch("/menu")
 				item.customisations.forEach(customisation => {
 					customisations += ` | ${customisation.name}`;
 				});
-				itemDiv.innerHTML += `Customisations: ${customisations}`;
+				itemDiv.innerHTML += `<p class="itemCustomisations">Customisations: ${customisations}</p>`;
 			}
 
 			menu.appendChild(itemDiv);
