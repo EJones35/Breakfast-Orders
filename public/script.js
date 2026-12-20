@@ -72,6 +72,11 @@ document.getElementById("confirmSignIn").addEventListener("click", () => {
 	});
 });
 
+function getSignedInInfo() {
+    return fetch("/session")
+        .then(response => response.json());
+}
+
 function signOut() {
     fetch("/logout", {
         method: "POST"
@@ -80,7 +85,6 @@ function signOut() {
     .then(data => {
         if (data.success) {
 			initialise();
-           return "Signed out"
         }
     });
 }
